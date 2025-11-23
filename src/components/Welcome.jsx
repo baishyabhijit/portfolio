@@ -18,7 +18,7 @@ const renderText = (text, className, baseWeight=400)=>{
 };
 
 const setupTextHover = (container, type)=>{
-    if(!container) return;
+    if(!container) return () => {}
 
     const letters = container.querySelectorAll("span");
     const {min, max, default:base} = FONT_WEIGHTS[type];
@@ -74,8 +74,8 @@ const Welcome = () => {
         <p ref={subtitleRef}>{renderText("Hey, I'm Abhijit! Welcome to my", 'text-3xl font-georama', 100)}</p>
         <h1 ref={titleRef} className="mt-7">{renderText("Portfolio", "text-9xl italic font-georama")}</h1>
 
-        <div className="small-screen">
-            <p>This portfolio is designed for desktop/tablet screens only.</p>
+        <div className="block md:hidden text-center mt-8 ml-8 text-lg">
+            This portfolio is designed for desktop/tablet screens only.
         </div>
     </section>
   );
